@@ -131,17 +131,14 @@ export default function App() {
     <div className="min-h-screen bg-white relative overflow-x-hidden">
       <div className="relative z-10">
         <header
-          className={`fixed top-0 left-0 right-0 z-50
-bg-[#eef5ff]
-border-b border-blue-200
-shadow-md
-transition-all duration-300`}
-        >          <nav className="max-w-[1400px] mx-auto px-6">
-            <div className="flex justify-between items-center h-20">
+          className={`fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-b border-gray-200 z-50 transition-all duration-300 ${scrolled ? 'shadow-md' : 'shadow-sm'
+            }`}
+        >
+          <nav className="max-w-[1400px] mx-auto px-6">
 
-              {/* LOGO */}
+            <div className="flex justify-between items-center h-20">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-lg bg-white shadow border border-blue-200 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg overflow-hidden bg-white shadow-md border border-gray-200 flex items-center justify-center">
                   <img
                     src={markLogo}
                     alt="True Life Incorporation"
@@ -149,17 +146,12 @@ transition-all duration-300`}
                   />
                 </div>
                 <div>
-                  <div className="text-gray-900 font-semibold">
-                    True Life Incorporation
-                  </div>
-                  <div className="text-xs text-gray-600">
-                    Clarity Today. Growth Tomorrow.
-                  </div>
+                  <div className="text-gray-900 font-semibold tracking-tight">True Life Incorporation</div>
+                  <div className="text-xs text-gray-500"> Clarity Today. Growth Tomorrow.</div>
                 </div>
               </div>
 
-              {/* NAV LINKS */}
-              <div className="hidden lg:flex items-center gap-6 flex-1 justify-center">
+              <div className="hidden lg:flex items-center gap-6 whitespace-nowrap flex-1 justify-center">
                 {[
                   { id: 'home', label: 'Home' },
                   { id: 'about', label: 'About Us' },
@@ -174,55 +166,53 @@ transition-all duration-300`}
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`text-sm px-2 py-2 border-b-2 transition
-              ${activeSection === item.id
-                        ? "text-blue-700 border-blue-700 font-medium"
-                        : "text-gray-700 border-transparent hover:text-blue-700 hover:border-blue-400"
+                    className={`text-sm px-2 pt-2 pb-2 transition-all duration-300 whitespace-nowrap
+    border-b-2
+    ${activeSection === item.id
+                        ? "text-blue-600 font-medium border-blue-600"
+                        : "text-gray-600 border-transparent hover:text-gray-900 hover:border-blue-400"
                       }`}
                   >
                     {item.label}
                   </button>
+
                 ))}
+                <button
+                  onClick={() => scrollToSection('contact')}
+                  className="bg-blue-600 text-white px-6 py-2.5 rounded-lg hover:bg-blue-700 hover:shadow-md transition-all duration-300 text-sm font-medium inline-flex items-center gap-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  Contact Us
+                </button>
               </div>
 
-              {/* CTA */}
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="hidden lg:inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-2.5 rounded-lg hover:bg-blue-700 transition shadow"
-              >
-                <Mail className="w-4 h-4" />
-                Contact Us
-              </button>
-
-              {/* MOBILE */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden p-2 text-gray-700 hover:bg-blue-100 rounded-lg"
+                className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
               >
-                {isMenuOpen ? <X /> : <Menu />}
+                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
 
-            {/* MOBILE MENU */}
             {isMenuOpen && (
-              <div className="lg:hidden bg-[#f0f6ff] border-t border-blue-200 py-4">
+              <div className="lg:hidden py-4 border-t border-gray-200 animate-fadeIn">
                 {[
-                  'home',
-                  'about',
-                  'services',
-                  'engagement',
-                  'founder',
-                  'why-choose-us',
-                  'careers',
-                  'insights',
-                  'values',
-                ].map(id => (
+                  { id: 'home', label: 'Home' },
+                  { id: 'about', label: 'About Us' },
+                  { id: 'services', label: 'Services' },
+                  { id: 'engagement', label: 'Engagement' },
+                  { id: 'founder', label: 'Founder' },
+                  { id: 'why-choose-us', label: 'Why Us' },
+                  { id: 'careers', label: 'Careers' },
+                  { id: 'insights', label: 'Insights' },
+                  { id: 'values', label: 'Values' },
+                ].map(item => (
                   <button
-                    key={id}
-                    onClick={() => scrollToSection(id)}
-                    className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-blue-100 rounded-lg"
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="block w-full text-left px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors rounded-lg"
                   >
-                    {id.replace('-', ' ').toUpperCase()}
+                    {item.label}
                   </button>
                 ))}
               </div>
@@ -589,18 +579,18 @@ ${visibleSections.has('engagement')
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
 
-            <div className="relative flex justify-center lg:justify-start">
+             <div className="relative flex justify-center lg:justify-start">
 
-
+         
               <div className="absolute -top-24 -left-32 w-[420px] h-[420px] rounded-full bg-blue-300/40 blur-[120px] animate-[float_8s_ease-in-out_infinite]" />
 
-
+     
               <div className="absolute top-24 -right-32 w-[360px] h-[360px] rounded-full bg-teal-300/40 blur-[120px] animate-[float_10s_ease-in-out_infinite]" />
 
-
+      
               <div className="absolute -bottom-24 left-6 w-[360px] h-[360px] rounded-full border border-blue-300/40 animate-[spin_60s_linear_infinite]" />
 
-
+ 
               <div className="relative mx-auto w-[220px] sm:w-[250px] lg:w-[280px]">
                 <div className="relative rounded-2xl overflow-hidden shadow-xl">
                   <img
