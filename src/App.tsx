@@ -221,18 +221,16 @@ export default function App() {
         </header>
       </div>
 
-      {/* HERO SECTION (UPDATED) */}
-      <section id="home" className="pt-20 relative overflow-hidden">
+       <section id="home" className="pt-20 relative overflow-hidden">
         <div
           className="relative"
           style={{
             height: isMobile
-              ? "clamp(360px, 70vh, 480px)" // 📱 MOBILE
-              : "clamp(560px, calc(100svh - 80px), 820px)", // 💻 DESKTOP
+              ? "clamp(360px, 70vh, 480px)" 
+              : "clamp(560px, calc(100svh - 80px), 820px)",  
           }}
         >
-          {/* BACKGROUND (cross-fade) */}
-          <div className="absolute inset-0">
+           <div className="absolute inset-0">
             <img
               src={bgPrev}
               className="absolute inset-0 w-full h-full object-cover"
@@ -265,10 +263,8 @@ export default function App() {
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-full">
               <div className="h-full grid lg:grid-cols-[520px_1fr] items-center">
 
-                {/* CONTENT WRAPPER — ONLY MOVED DOWN */}
                 <div className="animate-slideInLeft flex justify-start pt-28 sm:pt-32 lg:pt-0">
 
-                  {/* CARD — ONLY SPACING ADJUSTED */}
                   <div
                     className="
             rounded-3xl shadow-2xl
